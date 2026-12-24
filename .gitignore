@@ -1,0 +1,11 @@
+/backups
+/data
+/data-demo
+dist
+node_modules
+.env
+.compose.sha256
+compose.override.yaml
+compose.yaml.eigene
+*.log
+.DS_Store

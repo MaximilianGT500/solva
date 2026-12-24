@@ -1,0 +1,11 @@
+*
+!LICENSE
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!public
+!shared
+!web
+!server
+!docker/solva

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%227%22%20fill=%22%23000%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M6%209.5A1.5%201.5%200%200%201%207.500%208h17A1.500%201.500%200%200%201%2026%209.500v3.250a3.250%203.250%200%200%200%200%206.500v3.250a1.500%201.500%200%200%201-1.500%201.500h-17A1.500%201.500%200%200%201%206%2022.500v-3.250a3.250%203.250%200%200%200%200-6.500z%22/%3E%3Cpath%20stroke=%22%23000%22%20stroke-width=%221.800%22%20stroke-linecap=%22round%22%20stroke-dasharray=%22.01%203.600%22%20d=%22M19.500%2010.600v11.200%22/%3E%3C/svg%3E"
+    />
+    <title>Solva Demo</title>
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        height: 100%;
+        background: #000;
+      }
+      #start {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 20px;
+        height: 100%;
+        color: #ededed;
+        font:
+          500 15px/1.5 system-ui,
+          sans-serif;
+      }
+      #start svg {
+        width: 44px;
+      }
+      #progress {
+        margin: 0;
+        padding: 0 24px;
+        color: #a1a1a1;
+        font-weight: 400;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="start">
+        <svg viewBox="6 8 20 16" aria-hidden="true">
+          <path
+            fill="#ededed"
+            d="M6 9.5A1.5 1.5 0 0 1 7.5 8h17A1.5 1.5 0 0 1 26 9.5v3.25a3.25 3.25 0 0 0 0 6.5v3.25a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 22.5v-3.25a3.25 3.25 0 0 0 0-6.5z"
+          />
+          <path stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".01 3.6" d="M19.5 10.6v11.2" />
+        </svg>
+        <p id="progress" role="status">Demo wird vorbereitet</p>
+      </div>
+    </div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
