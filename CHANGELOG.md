@@ -2,6 +2,29 @@
 
 Alle wichtigen Änderungen an Solva stehen in dieser Datei. Die Versionsnummern folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## 1.3.0 (2026-12-25)
+
+Deine Daten liegen jetzt in normalen Ordnern neben der `compose.yaml` statt in Docker-Volumes.
+
+### Geändert
+
+- **Ordner statt Volumes**: Datenbank, Anhänge und Schlüssel in `data`, die Zertifikate von Caddy in `caddy`. Mit dem Installationsskript findest du alles unter `/opt/solva`. Der Container setzt beim Start die Rechte: Lesen kann den Ordner `data` nur root und der Benutzer 1000
+
+### Update
+
+Mit dem Installationsskript genügt `sudo solva update`, deine Daten ziehen dabei um. Die alten Volumes bleiben liegen, bis du sie löschst.
+
+Mit Docker Compose allein nimmst du sie über eine Sicherung mit:
+
+```sh
+docker compose exec -T solva solva backup >solva.tar.gz
+docker compose down
+curl -fsSLO https://raw.githubusercontent.com/MaximilianGT500/solva/main/compose.yaml
+docker compose pull
+docker compose run --rm --no-deps -T solva solva restore <solva.tar.gz
+docker compose up -d
+```
+
 ## 1.2.0 (2026-12-24)
 
 Solva spricht jetzt auch Englisch. Dazu kommen ein Hilfecenter für deine Kunden, ein Board, Zeiterfassung und eigene Felder. Beim Aktualisieren bleiben alle Daten erhalten.

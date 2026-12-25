@@ -36,12 +36,12 @@ COPY --from=web /app/dist ./dist
 COPY package.json LICENSE ./
 COPY shared ./shared
 COPY server ./server
-COPY --chmod=755 docker/solva /usr/local/bin/solva
+COPY --chmod=755 docker/solva docker/entrypoint.sh /usr/local/bin/
 COPY --from=packages --chown=node:node /data /data
 USER node
 EXPOSE 3000
-VOLUME /data
 STOPSIGNAL SIGTERM
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --start-interval=2s --retries=3 \
   CMD ["node", "-e", "fetch(`http://127.0.0.1:${process.env.PORT || 3000}/healthz`).then((reply) => process.exit(reply.ok ? 0 : 1), () => process.exit(1))"]
+ENTRYPOINT ["entrypoint.sh"]
 CMD ["node", "--disable-warning=ExperimentalWarning", "server/index.ts"]

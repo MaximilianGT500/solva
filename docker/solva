@@ -1,2 +1,2 @@
 #!/bin/sh
-exec node --disable-warning=ExperimentalWarning /app/server/cli.ts "$@"
+exec entrypoint.sh node --disable-warning=ExperimentalWarning /app/server/cli.ts "$@"

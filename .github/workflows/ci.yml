@@ -55,7 +55,7 @@ jobs:
 
       - name: Skripte prüfen
         run: |
-          shellcheck install.sh docker/solva docker/solva-host
+          shellcheck install.sh docker/solva docker/solva-host docker/entrypoint.sh
           bash install.sh --help
           sudo bash install.sh --check --yes
 

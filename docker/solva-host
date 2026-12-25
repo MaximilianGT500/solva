@@ -92,7 +92,7 @@ status() {
   if [ "$state" = "healthy" ]; then
     current="$(inside version </dev/null | tr -d '\r')"
     printf '  Version    %s\n' "$current"
-    printf '  Daten      %s\n' "$(compose exec -T solva du -sh /data 2>/dev/null </dev/null | awk '{ print $1 }')"
+    printf '  Daten      %s\n' "$(du -sh "$DIR/data" 2>/dev/null | awk '{ print $1 }')"
     newest="$(curl -fsSL --max-time 5 "$RAW/package.json" 2>/dev/null | sed -n 's/^ *"version": "\([0-9.]*\)".*/\1/p' || true)"
     if [ -n "$newest" ] && [ "$newest" != "$current" ] && [ "$(printf '%s\n%s\n' "$current" "$newest" | sort -V | tail -n 1)" = "$newest" ]; then
       warn "Version $newest ist da, einspielen mit: sudo solva update"
@@ -166,9 +166,8 @@ edit_env() {
 }
 
 uninstall() {
-  local volume mailcow
+  local mailcow
   agree "Solva von diesem Server entfernen? Deine Daten bleiben vorerst erhalten." || fail "Abgebrochen."
-  volume="$(compose config --format json | tr -d '\n' | sed -n 's/.*"volumes": *{[^}]*"data": *{ *"name": *"\([^"]*\)".*/\1/p')"
   compose --profile caddy down --remove-orphans
   mailcow="$(docker ps --filter label=com.docker.compose.service=nginx-mailcow --format '{{.Label "com.docker.compose.project.working_dir"}}' 2>/dev/null | head -n 1 || true)"
   if [ -n "$mailcow" ] && [ -f "$mailcow/data/conf/nginx/solva.conf" ]; then
@@ -178,8 +177,8 @@ uninstall() {
   fi
   rm -f "$0"
   ok "Solva ist entfernt"
-  printf 'Die Einstellungen liegen noch in %s, die Daten im Volume %s. Endgültig löschst du sie mit:\n' "$DIR" "${volume:-solva_data}"
-  printf '  docker volume rm %s\n  rm -r %s\n' "${volume:-solva_data}" "$DIR"
+  printf 'Einstellungen und Daten liegen noch in %s. Endgültig löschst du sie mit:\n' "$DIR"
+  printf '  sudo rm -r %s\n' "$DIR"
 }
 
 help() {

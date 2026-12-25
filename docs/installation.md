@@ -89,11 +89,11 @@ Solva lauscht zuerst nur auf `127.0.0.1:3000`. Wie du es unter einer Domain erre
 | Tag      | Was du bekommst                             |
 | -------- | ------------------------------------------- |
 | `latest` | Den neuesten Stand                          |
-| `1.2`    | Version 1.2 mit allen Fehlerbehebungen dazu |
-| `1.2.0`  | Genau diese Version                         |
+| `1.3`    | Version 1.3 mit allen Fehlerbehebungen dazu |
+| `1.3.0`  | Genau diese Version                         |
 | `sha-…`  | Das Image zu einem bestimmten Commit        |
 
-Das Image läuft auf `amd64` und `arm64`. Der Container arbeitet ohne Root-Rechte, sein Dateisystem ist schreibgeschützt. Schreiben kann er nur ins Volume `data`, dort liegen Datenbank, Anhänge und Schlüssel.
+Das Image läuft auf `amd64` und `arm64`. Solva arbeitet ohne Root-Rechte, und das Dateisystem des Containers ist schreibgeschützt. Schreiben kann Solva nur in den Ordner `data` neben der `compose.yaml`, dort liegen Datenbank, Anhänge und Schlüssel. Er gehört dem Benutzer 1000, andere Benutzer des Servers können ihn nicht lesen. Die Rechte setzt der Container beim Start selbst. Nimmst du Caddy dazu, legt es seine Zertifikate in den Ordner `caddy`. Docker-Volumes gibt es nicht.
 
 Eigene Anpassungen schreibst du in eine `compose.override.yaml` daneben. Docker nimmt sie von selbst dazu, und ein Update lässt sie in Ruhe. Steht in deiner `.env` ein `COMPOSE_FILE`, hängst du die Datei dort an: `COMPOSE_FILE=compose.yaml:docker/mailcow.yml:compose.override.yaml`.
 

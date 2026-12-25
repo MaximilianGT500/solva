@@ -55,7 +55,7 @@ Der Server läuft direkt aus den TypeScript-Dateien, Node.js entfernt die Typen 
 
 `npm test` läuft ohne Netz und ohne Docker. Ein eigener Test achtet darauf, dass Anleitungen, `.env.example` und Code zusammenpassen, dass Verweise stimmen und die Version überall dieselbe ist.
 
-Änderst du `install.sh` oder etwas in `docker/`, prüf es mit `shellcheck install.sh docker/solva docker/solva-host`.
+Änderst du `install.sh` oder etwas in `docker/`, prüf es mit `shellcheck install.sh docker/solva docker/solva-host docker/entrypoint.sh`.
 
 ## Texte und Sprachen
 

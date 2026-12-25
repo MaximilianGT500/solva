@@ -8,4 +8,5 @@
 !shared
 !web
 !server
+!docker/entrypoint.sh
 !docker/solva

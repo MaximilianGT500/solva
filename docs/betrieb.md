@@ -100,7 +100,7 @@ docker compose exec solva solva password emily@example.com
 
 ## Was Solva speichert
 
-Alles liegt im Volume `data` auf deinem Server, ohne Docker im Ordner `data`. Solva schickt keine Nutzungsdaten an uns oder andere.
+Alles liegt im Ordner `data` neben der `compose.yaml`, mit dem Installationsskript also in `/opt/solva/data`. Solva schickt keine Nutzungsdaten an uns oder andere.
 
 | Datei        | Inhalt                                      |
 | ------------ | ------------------------------------------- |

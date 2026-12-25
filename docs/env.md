@@ -111,7 +111,7 @@ Bei `TRUST_PROXY` lohnt sich ein genauer Blick. Steht es hinter einem Webserver 
 | Variable           | Was sie bewirkt                                                                                                     | Standard                     |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | `MAX_UPLOAD_MB`    | Größte erlaubte Datei in Megabyte. Viele Mailserver nehmen höchstens 25 MB an.                                      | `25`                         |
-| `SOLVA_TAG`        | Welches Image läuft: `latest`, eine Reihe wie `1.2` oder eine genaue Version wie `1.2.0`                            | `latest`                     |
+| `SOLVA_TAG`        | Welches Image läuft: `latest`, eine Reihe wie `1.3` oder eine genaue Version wie `1.3.0`                            | `latest`                     |
 | `DEFAULT_LANGUAGE` | `de` oder `en`. Gilt beim Einrichten, wenn der Browser keine der beiden verlangt.                                   | `de`                         |
 | `APP_SECRET`       | Eigener Schlüssel für die Passwörter der Postfächer. Änderst du ihn später, musst du alle Postfächer neu verbinden. | wird erzeugt und gespeichert |
 

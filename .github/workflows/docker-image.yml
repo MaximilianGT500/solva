@@ -67,17 +67,26 @@ jobs:
       - name: Start im Container prüfen
         run: |
           docker image ls solva:test --format 'Größe: {{.Size}}' | tee -a "$GITHUB_STEP_SUMMARY"
-          docker run -d --name solva-test --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:3000:3000 solva:test
+          docker tag solva:test "$IMAGE:pruefung"
+          export SOLVA_TAG=pruefung
+          docker compose up -d --no-build
           for _ in $(seq 1 60); do
-            if [ "$(docker inspect -f '{{.State.Health.Status}}' solva-test)" = "healthy" ]; then
+            if [ "$(docker inspect -f '{{.State.Health.Status}}' solva)" = "healthy" ]; then
               curl -fsS http://127.0.0.1:3000/healthz
-              docker exec solva-test solva users
-              docker exec solva-test solva backup | tar -tz
+              docker compose exec -T solva solva users
+              docker compose exec -T solva solva backup >sicherung.tar.gz
+              tar -tzf sicherung.tar.gz
+              docker compose stop
+              sudo test "$(sudo find data ! -uid 1000 | wc -l)" -eq 0
+              test "$(stat -c %a data)" = 700
+              docker compose run --rm --no-deps -T solva solva restore <sicherung.tar.gz
+              test -z "$(docker inspect -f '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}}{{end}}{{end}}' solva)"
+              docker compose down
               exit 0
             fi
             sleep 1
           done
-          docker logs solva-test
+          docker compose logs
           exit 1
 
       - name: Tags bestimmen

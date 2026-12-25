@@ -3,3 +3,4 @@ data
 data-demo
 node_modules
 package-lock.json
+/caddy
